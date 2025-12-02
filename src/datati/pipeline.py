@@ -1,6 +1,6 @@
 from typing import List
 
-from models import Modeler
+from datati.models import Modeler
 
 
 class Pipeline(List[Modeler]):
