@@ -572,11 +572,16 @@ class Dataset(datasets.Dataset):
                     label_set = d[target_feature].unique().tolist()
                     labels = d[target_feature].values
                     d.drop(target_feature, axis="columns", inplace=True)
+                    # todo: check for highly fragmented dataset
                     d[target_feature] = [label_set.index(x) for x in labels]
                     d = d.astype({
                         target_feature: "int"
                     })
-                    d = datasets.Dataset.from_pandas(d)
+                    # sparse datasets
+                    if any([isinstance(dtype, pandas.SparseDtype) for dtype in d.dtypes]):
+                        d = datasets.Dataset.from_pandas(pandas.DataFrame(d.values, columns=d.columns))
+                    else:
+                        d = datasets.Dataset.from_pandas(d)
                     # sometimes the class is given as other types, e.g., strings "yes"/"no"
 
                     if force_feature_cast:
