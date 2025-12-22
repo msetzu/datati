@@ -13,7 +13,7 @@ from datati.pipeline import Pipeline
 
 
 class OneHotModeler(UnivariateNumericModeler):
-    """Transform the given dataset by binning its numeric features.
+    """Transform the given dataset by one-hot encoding the categorical features..
 
     Attributes:
         encoders: The encoders for each feature, as a dictionary `feature => encoder`.
@@ -22,8 +22,12 @@ class OneHotModeler(UnivariateNumericModeler):
         separator (str): Separator between feature name and feature value in the names of generated features.
         encode_as (str): Type of generated features.
     """
-    def __init__(self, encode_integers: bool = False, encode_booleans: bool = True,
-                 separator: str = "_ONEHOT_", encode_as: str = "int"):
+    def __init__(self,
+                 encode_integers: bool = False,
+                 encode_booleans: bool = True,
+                 separator: str = "_ONEHOT_",
+                 encode_as: str = "int"
+    ):
         super(OneHotModeler, self).__init__(encoder=OneHotEncoder())
 
         self.encode_integers = encode_integers
